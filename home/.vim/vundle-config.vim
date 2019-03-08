@@ -12,7 +12,6 @@ Plugin 'gmarik/Vundle.vim'
 
 " My bundles
 Plugin 'tpope/vim-fugitive'
-Plugin 'nvie/vim-flake8'
 Plugin 'jmcantrell/vim-virtualenv'
 Plugin 'ervandew/supertab'
 Plugin 'vim-scripts/The-NERD-tree'

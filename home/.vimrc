@@ -304,8 +304,6 @@ let g:pymode_folding = 0
 let g:pymode_lint = 0
 let g:pymode_rope_lookup_project = 0
 
-"" Pyflakes
-let g:pyflakes_use_quickfix = 0
 
 "" Full python syntax highlighting
 let python_highlight_all=1
@@ -484,10 +482,6 @@ let g:ctrlp_custom_ignore = {
     "let g:VimuxOrientation = "h"
 "endif
 
-" enable flake8 reporting after writing a file
-autocmd BufWritePost *.py call Flake8()
-
-let g:go_bin_path = "/usr/local/bin/go"
 let g:go_disable_autoinstall = 1
 
 let g:rustfmt_autosave = 1
