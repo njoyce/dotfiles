@@ -8,7 +8,7 @@
 [user]
 	name = Nick Joyce
 	email = nick.joyce@realkinetic.com
-	signingkey = 952C07E1
+	signingkey = C3579FB38099D33930F8A94E01036DBD587DFF46
 [core]
 	excludesfile = /Users/nick/.gitignore_global
 	pager = diff-so-fancy | less --tabs=4 -RFX

@@ -72,7 +72,7 @@ if [ -e "$HOME/bin/git-completion.bash" ]; then
 fi;
 
 export PATH=/usr/local/share/npm/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/X11/bin:$PATH
-export PATH=$HOME/bin:$PATH
+export PATH=$HOME/.bin:$PATH
 
 # VirtualEnv
 #
@@ -91,3 +91,12 @@ export GOROOT=/usr/local/opt/go/libexec
 export PATH=~/dev/go/bin:$GOROOT/bin:$PATH
 export PATH=$(brew --prefix ruby)/bin:$PATH
 export JAVA_HOME="$(/usr/libexec/java_home)"
+
+source $HOME/.cargo/env
+
+# added by travis gem
+[ -f /Users/nick/.travis/travis.sh ] && source /Users/nick/.travis/travis.sh
+
+if [[ -f "$(brew --prefix)/opt/mcfly/mcfly.bash" ]]; then
+  source "$(brew --prefix)/opt/mcfly/mcfly.bash"
+fi
