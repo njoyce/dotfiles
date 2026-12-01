@@ -18,7 +18,7 @@ fi
 brew update
 brew install git go-task
 
-DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dev/njoyce/dotfiles}"
 
 if [ ! -d "$DOTFILES_DIR/.git" ]; then
   git clone git@github.com:njoyce/dotfiles.git "$DOTFILES_DIR"

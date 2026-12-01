@@ -14,7 +14,7 @@ Home directory configs and a Homebrew package list for this machine.
 ./install.sh
 ```
 
-This installs Homebrew (if needed), `git`, and `go-task`, clones the repo if missing, then runs `task setup`.
+This installs Homebrew (if needed), `git`, and `go-task`, clones the repo to `~/dev/njoyce/dotfiles` if missing, then runs `task setup`.
 
 ## Common tasks
 
@@ -35,3 +35,11 @@ task finder      # show hidden files in Finder
 - `Taskfile.yml` — all install/link/update tasks
 - `scripts/link-files.py` — safe symlink helper
 - `scripts/dump-brewfile.py` — regenerates `Brewfile` with exclude/include rules
+
+## Shell architecture
+
+- **Primary shell:** zsh (`~/.zshenv` → `~/.zprofile` → `~/.zshrc`)
+- **SSH:** 1Password SSH agent (`SSH_AUTH_SOCK`)
+- **Runtimes:** mise (activated in `.zshrc`); Homebrew for system packages
+- **Bash:** thin fallback only; tmux and vim use zsh
+- **Aliases:** `~/.bash_aliases` is sourced by both zsh and bash

@@ -11,7 +11,7 @@
 	email = nick@boxdesign.co.uk
 	signingkey = 03DB7EE73FF7A56EAC373ABE5A0304E71C8E42F8
 [core]
-	excludesfile = /Users/nick/.gitignore_global
+	excludesfile = ~/.gitignore_global
 	pager = diff-so-fancy | less --tabs=4 -RFX
 [difftool "sourcetree"]
 	cmd = /Applications/DiffMerge.app/Contents/MacOS/DiffMerge --nosplash \"$LOCAL\" \"$REMOTE\"
@@ -22,10 +22,6 @@
 [push]
 	default = simple
 	autoSetupRemote = true
-[filter "media"]
-	clean = git media clean %f
-	smudge = git media smudge %f
-	required = true
 [filter "lfs"]
 	required = true
 	clean = git-lfs clean -- %f
@@ -33,7 +29,7 @@
 	process = git-lfs filter-process
 [commit]
 	gpgsign = true
-	template = /Users/nick/.stCommitMsg
+	template = ~/.stCommitMsg
 [gpg]
 	program = /opt/homebrew/bin/gpg
 [pull]

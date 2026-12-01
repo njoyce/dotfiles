@@ -33,7 +33,7 @@ set undofile
 set undoreload=10000
 set cpoptions+=J
 set list listchars=tab:»·,trail:·
-set shell=/bin/bash
+set shell=/bin/zsh
 set lazyredraw
 set matchtime=3
 set showbreak=↪

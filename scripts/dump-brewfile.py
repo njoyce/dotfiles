@@ -12,6 +12,8 @@ EXCLUDE_FORMULAE = {
     "nvm",
     "pipenv",
     "pyenv",
+    # tmux uses native macOS clipboard; no longer needed
+    "reattach-to-user-namespace",
 }
 
 # Only these casks are tracked (work/dev). Others installed locally stay local.
@@ -20,6 +22,7 @@ INCLUDE_CASKS = {
     "1password-cli",
     "alfred",
     "android-studio",
+    "azure-cli",
     "beekeeper-studio",
     "charles",
     "cursor",

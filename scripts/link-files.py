@@ -12,11 +12,21 @@ def get_dest_directory():
     return os.path.abspath(os.path.expanduser(sys.argv[2]))
 
 
+SKIP_NAMES = {".DS_Store", ".git", "Thumbs.db"}
+
+
+def entries(source_dir):
+    for file_path in sorted(os.listdir(source_dir)):
+        if file_path in SKIP_NAMES:
+            continue
+        yield file_path
+
+
 def main():
     source_dir = get_source_directory()
     dest_dir = get_dest_directory()
 
-    for file_path in os.listdir(source_dir):
+    for file_path in entries(source_dir):
         source_path = os.path.join(source_dir, file_path)
         dest_path = os.path.join(dest_dir, file_path)
 
@@ -34,7 +44,7 @@ def main():
                 )
                 return 1
 
-    for file_path in os.listdir(source_dir):
+    for file_path in entries(source_dir):
         source_path = os.path.join(source_dir, file_path)
         dest_path = os.path.join(dest_dir, file_path)
 
