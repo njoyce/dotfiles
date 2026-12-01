@@ -1,21 +1,28 @@
 #!/bin/sh -e
 
-# use this script to start a brand new install
-xcode-select --install
+# Bootstrap a new Mac, then install and link this repo.
 
-# install homebrew
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install
+  echo "Install Xcode Command Line Tools, then re-run this script."
+  exit 1
+fi
 
-brew tap homebrew/versions
-brew tap homebrew/dupes
+if ! command -v brew >/dev/null 2>&1; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+fi
+
 brew update
-brew upgrade
+brew install git go-task
 
-# install dependencies to clone the dotfiles repo
-brew install bash make git
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 
-/usr/local/bin/bash -c "\
-git clone git@github.com:njoyce/dotfiles.git ~/dotfiles; \
-cd ~/dotfiles; \
-make; \
-"
+if [ ! -d "$DOTFILES_DIR/.git" ]; then
+  git clone git@github.com:njoyce/dotfiles.git "$DOTFILES_DIR"
+fi
+
+cd "$DOTFILES_DIR"
+task setup

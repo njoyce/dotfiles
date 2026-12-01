@@ -5,10 +5,11 @@
   co = checkout
   df = diff
   lg = log -p
+	conflicts = diff --name-only --diff-filter=U
 [user]
 	name = Nick Joyce
-	email = nick.joyce@realkinetic.com
-	signingkey = C3579FB38099D33930F8A94E01036DBD587DFF46
+	email = nick@boxdesign.co.uk
+	signingkey = 03DB7EE73FF7A56EAC373ABE5A0304E71C8E42F8
 [core]
 	excludesfile = /Users/nick/.gitignore_global
 	pager = diff-so-fancy | less --tabs=4 -RFX
@@ -20,16 +21,26 @@
 	trustExitCode = true
 [push]
 	default = simple
+	autoSetupRemote = true
 [filter "media"]
 	clean = git media clean %f
 	smudge = git media smudge %f
 	required = true
 [filter "lfs"]
 	required = true
-	clean = git-lfs clean %f
-	smudge = git-lfs smudge %f
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
 [commit]
-	gpgsign = false
+	gpgsign = true
 	template = /Users/nick/.stCommitMsg
 [gpg]
-	program = gpg2
+	program = /opt/homebrew/bin/gpg
+[pull]
+	rebase = true
+[init]
+	defaultBranch = master
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[tag]
+	gpgSign = true

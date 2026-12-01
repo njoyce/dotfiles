@@ -1,0 +1,64 @@
+version: "3"
+
+vars:
+  BREWFILE: Brewfile
+  HOME_DIR: home
+  LINK_SCRIPT: scripts/link-files.py
+  DUMP_SCRIPT: scripts/dump-brewfile.py
+
+tasks:
+  default:
+    desc: Link dotfiles and install Brewfile packages
+    cmds:
+      - task: setup
+
+  setup:
+    desc: Link home files and run brew bundle
+    cmds:
+      - task: link
+      - task: brew:bundle
+
+  link:
+    desc: Symlink files from home/ into ~
+    cmds:
+      - python3 {{.LINK_SCRIPT}} {{.HOME_DIR}}/ ~/
+
+  brew:bundle:
+    desc: Install packages from Brewfile
+    cmds:
+      - brew bundle --file {{.BREWFILE}}
+
+  brew:dump:
+    desc: Rewrite Brewfile from installed packages (curated)
+    cmds:
+      - python3 {{.DUMP_SCRIPT}} > {{.BREWFILE}}
+
+  update:
+    desc: Upgrade Homebrew packages and refresh Brewfile
+    cmds:
+      - brew update
+      - brew upgrade
+      - brew upgrade --cask
+      - task: brew:dump
+
+  vim:
+    desc: Set up vim dirs, jellybeans, and Vundle plugins
+    cmds:
+      - mkdir -p /var/tmp/vim/undo /var/tmp/vim/backup /var/tmp/vim/swap
+      - mkdir -p ~/.vim/colors ~/.vim/bundle
+      - |
+        if [[ ! -f ~/.vim/colors/jellybeans.vim ]]; then
+          curl -fsSL https://raw.githubusercontent.com/nanotech/jellybeans.vim/master/colors/jellybeans.vim \
+            -o ~/.vim/colors/jellybeans.vim
+        fi
+      - |
+        if [[ ! -d ~/.vim/bundle/Vundle.vim ]]; then
+          git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+        fi
+      - vim +PluginInstall +qall
+
+  finder:
+    desc: Show hidden files in Finder
+    cmds:
+      - defaults write com.apple.finder AppleShowAllFiles YES
+      - killall Finder /System/Library/CoreServices/Finder.app

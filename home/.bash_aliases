@@ -16,3 +16,16 @@ function gc {
      git checkout $1
  fi
 }
+
+envup() {
+  local file=$1
+
+  if [ -f $file ]; then
+    set -a
+    source $file
+    set +a
+  else
+    echo "No $file file found" 1>&2
+    return 1
+  fi
+}

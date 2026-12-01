@@ -78,8 +78,7 @@ export PATH=$HOME/.bin:$PATH
 #
 # Setting up the VirtualEnv
 export WORKON_HOME=$HOME/.virtualenvs
-export VIRTUALENVWRAPPER_PYTHON=/usr/local/bin/python2.7
-export VIRTUALENVWRAPPER_VIRTUALENV_ARGS='--no-site-packages'
+export VIRTUALENVWRAPPER_PYTHON=/usr/local/bin/python3
 export PIP_VIRTUALENV_BASE=$WORKON_HOME
 export PIP_RESPECT_VIRTUALENV=true
 
@@ -98,5 +97,10 @@ source $HOME/.cargo/env
 [ -f /Users/nick/.travis/travis.sh ] && source /Users/nick/.travis/travis.sh
 
 if [[ -f "$(brew --prefix)/opt/mcfly/mcfly.bash" ]]; then
-  source "$(brew --prefix)/opt/mcfly/mcfly.bash"
+  . "$(brew --prefix)/opt/mcfly/mcfly.bash"
 fi
+
+source "$HOME/.cargo/env"
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

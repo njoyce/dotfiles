@@ -3,5 +3,6 @@
 *.pyo
 *.bak
 .DS_Store
+__pycache__/
 home/.vim/bundle
 home/.vim/colors

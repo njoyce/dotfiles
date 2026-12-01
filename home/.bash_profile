@@ -78,7 +78,6 @@ PATH="$PATH:`yarn global bin`"
 # Init jenv
 if which jenv > /dev/null; then eval "$(jenv init -)"; fi
 
-export PATH="$HOME/.cargo/bin:$PATH"
 
 # opam configuration
 test -r /Users/nick/.opam/opam-init/init.sh && . /Users/nick/.opam/opam-init/init.sh > /dev/null 2> /dev/null || true
@@ -88,3 +87,7 @@ export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/tools
 export PATH=$PATH:$ANDROID_HOME/tools/bin
 export PATH=$PATH:$ANDROID_HOME/platform-tools
+source "$HOME/.cargo/env"
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

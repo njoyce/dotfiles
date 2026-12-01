@@ -1,7 +1,6 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import os
-import subprocess
 import sys
 
 
@@ -14,16 +13,16 @@ def get_dest_directory():
 
 
 def main():
-    for file_path in os.listdir(get_source_directory()):
-        source_path = os.path.join(get_source_directory(), file_path)
-        dest_path = os.path.join(get_dest_directory(), file_path)
+    source_dir = get_source_directory()
+    dest_dir = get_dest_directory()
+
+    for file_path in os.listdir(source_dir):
+        source_path = os.path.join(source_dir, file_path)
+        dest_path = os.path.join(dest_dir, file_path)
 
         if os.path.exists(dest_path):
             if not os.path.islink(dest_path):
-                sys.stderr.write(
-                    "{} already exists - not overwriting\n".format(dest_path)
-                )
-
+                sys.stderr.write(f"{dest_path} already exists - not overwriting\n")
                 return 1
 
         if os.path.islink(dest_path):
@@ -31,16 +30,13 @@ def main():
 
             if link_dest != source_path:
                 sys.stderr.write(
-                    "{} does not link to dotfiles {!r} - not overwriting\n".format(
-                        link_dest, file_path
-                    )
+                    f"{dest_path} does not link to dotfiles {file_path!r} - not overwriting\n"
                 )
-
                 return 1
 
-    for file_path in os.listdir(get_source_directory()):
-        source_path = os.path.join(get_source_directory(), file_path)
-        dest_path = os.path.join(get_dest_directory(), file_path)
+    for file_path in os.listdir(source_dir):
+        source_path = os.path.join(source_dir, file_path)
+        dest_path = os.path.join(dest_dir, file_path)
 
         if not os.path.islink(dest_path):
             os.symlink(source_path, dest_path)
