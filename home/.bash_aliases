@@ -11,7 +11,7 @@ alias gd='git diff'
 
 function gc {
  if [ -z "$1" ]; then
-     git checkout master
+     git checkout main
  else
      git checkout $1
  fi
