@@ -33,7 +33,7 @@ task finder      # show hidden files in Finder
 - `home/` — files linked into `~`
 - `Brewfile` — curated formulae and work casks (not a full machine dump)
 - `Taskfile.yml` — all install/link/update tasks
-- `scripts/link-files.py` — safe symlink helper
+- `scripts/link-files.py` — symlink helper; safe to run more than once
 - `scripts/dump-brewfile.py` — regenerates `Brewfile` with exclude/include rules
 
 ## Shell architecture
