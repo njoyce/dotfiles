@@ -5,6 +5,7 @@ vars:
   HOME_DIR: home
   LINK_SCRIPT: scripts/link-files.py
   DUMP_SCRIPT: scripts/dump-brewfile.py
+  BREW_PATH: /opt/homebrew/bin:/usr/local/bin
 
 tasks:
   default:
@@ -14,31 +15,34 @@ tasks:
 
   setup:
     desc: Link home files and run brew bundle
+    run: once
     cmds:
       - task: link
       - task: brew:bundle
 
   link:
     desc: Symlink files from home/ into ~
+    run: once
     cmds:
       - python3 {{.LINK_SCRIPT}} {{.HOME_DIR}}/ ~/
 
   brew:bundle:
     desc: Install packages from Brewfile
+    run: once
     cmds:
-      - brew bundle --file {{.BREWFILE}}
+      - PATH="{{.BREW_PATH}}:$PATH" brew bundle --file {{.BREWFILE}}
 
   brew:dump:
     desc: Rewrite Brewfile from installed packages (curated)
     cmds:
-      - python3 {{.DUMP_SCRIPT}} > {{.BREWFILE}}
+      - PATH="{{.BREW_PATH}}:$PATH" python3 {{.DUMP_SCRIPT}} > {{.BREWFILE}}
 
   update:
     desc: Upgrade Homebrew packages and refresh Brewfile
     cmds:
-      - brew update
-      - brew upgrade
-      - brew upgrade --cask
+      - PATH="{{.BREW_PATH}}:$PATH" brew update
+      - PATH="{{.BREW_PATH}}:$PATH" brew upgrade
+      - PATH="{{.BREW_PATH}}:$PATH" brew upgrade --cask
       - task: brew:dump
 
   vim:
